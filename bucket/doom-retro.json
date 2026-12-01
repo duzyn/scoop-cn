@@ -1,5 +1,5 @@
 {
-    "version": "6.1",
+    "version": "6.3",
     "description": "A classic redefined DOOM source port",
     "homepage": "https://www.doomretro.com/",
     "license": "GPL-3.0-or-later",
@@ -21,13 +21,9 @@
         ""
     ],
     "architecture": {
-        "32bit": {
-            "url": "https://gh-proxy.org/https://github.com/bradharding/doomretro/releases/download/v6.1/doomretro-6.1-win32.zip",
-            "hash": "6b41faf07304de50971668885c95ac0c287d6d4ab74aebdc3194453a10bd6f1f"
-        },
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/bradharding/doomretro/releases/download/v6.1/doomretro-6.1-win64.zip",
-            "hash": "d9f1f9c946508d3f181ba7940429949b535fc03ee5c695d940d9819c750626ce"
+            "url": "https://gh-proxy.org/https://github.com/bradharding/doomretro/releases/download/v6.3/doomretro-6.3-win64.zip",
+            "hash": "62df82f3c378ec7c85915e9aea34c0bc7b5efd2522217ae1778af64a2eb7fd92"
         }
     },
     "pre_install": [
@@ -55,9 +51,6 @@
     },
     "autoupdate": {
         "architecture": {
-            "32bit": {
-                "url": "https://gh-proxy.org/https://github.com/bradharding/doomretro/releases/download/v$version/doomretro-$version-win32.zip"
-            },
             "64bit": {
                 "url": "https://gh-proxy.org/https://github.com/bradharding/doomretro/releases/download/v$version/doomretro-$version-win64.zip"
             }

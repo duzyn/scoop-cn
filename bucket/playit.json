@@ -1,5 +1,5 @@
 {
-    "version": "2.0.2",
+    "version": "2.1.0",
     "description": "Playit.gg is a networking service that enables users to host game servers at home, making them accessible to players worldwide through its custom tunneling software and Anycast Network",
     "homepage": "https://playit.gg/",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://gh-proxy.org/https://github.com/playit-cloud/playit-agent/releases/download/v2.0.2/playit-windows-x86.exe",
-            "hash": "668b38ec132b2b0f550ab197b4fcc428597d498f03aec76866e64514ebb0bc8d"
+            "url": "https://gh-proxy.org/https://github.com/playit-cloud/playit-agent/releases/download/v2.1.0/playit-windows-x86.exe",
+            "hash": "d3173a62deb69b8a7bb9faa6987dd3b752e1b33269a63179a4accfb615d084e7"
         },
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/playit-cloud/playit-agent/releases/download/v2.0.2/playit-windows-x86_64.exe",
-            "hash": "db62e90980e70759d01bd0614cbed17790efa8ea5f927b0379a87dfe5de9fb49"
+            "url": "https://gh-proxy.org/https://github.com/playit-cloud/playit-agent/releases/download/v2.1.0/playit-windows-x86_64.exe",
+            "hash": "253046add9ee242c9edea3694de441b74174327cefcc24b1058109ee20b56745"
         }
     },
     "pre_install": "Rename-Item -Path $dir/$fname -NewName $dir/playit.exe",

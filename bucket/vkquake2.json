@@ -1,5 +1,5 @@
 {
-    "version": "1.5.9",
+    "version": "1.5.10",
     "description": "Quake II source port based on v3.21 with Vulkan support",
     "homepage": "https://github.com/kondrak/vkQuake2",
     "license": "GPL-2.0-or-later",
@@ -41,15 +41,10 @@
         "vcredist": "vcredist2022"
     },
     "architecture": {
-        "32bit": {
-            "url": "https://gh-proxy.org/https://github.com/kondrak/vkQuake2/releases/download/1.5.9/vkquake2-1.5.9_win32.zip",
-            "hash": "b3b187331d7d0ecb0bebd37c6bd45912198a7fbee04c57afac3e8bdbaff22a91",
-            "extract_dir": "vkquake2-1.5.9_win32"
-        },
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/kondrak/vkQuake2/releases/download/1.5.9/vkquake2-1.5.9_win64.zip",
-            "hash": "901b924bf0bd24d0fd63acd938ff6c58c30d6c165bc6747a1a50140a5bdfdc7c",
-            "extract_dir": "vkquake2-1.5.9_win64"
+            "url": "https://gh-proxy.org/https://github.com/kondrak/vkQuake2/releases/download/1.5.10/vkquake2-1.5.10_win64.zip",
+            "hash": "6257b51a933ede248fcd1199a732bc047b6279acf55a2722b7bf66ed38c3d854",
+            "extract_dir": "vkquake2-1.5.10_win64"
         }
     },
     "installer": {
@@ -99,10 +94,6 @@
     "checkver": "github",
     "autoupdate": {
         "architecture": {
-            "32bit": {
-                "url": "https://gh-proxy.org/https://github.com/kondrak/vkQuake2/releases/download/$version/vkquake2-$version_win32.zip",
-                "extract_dir": "vkquake2-$version_win32"
-            },
             "64bit": {
                 "url": "https://gh-proxy.org/https://github.com/kondrak/vkQuake2/releases/download/$version/vkquake2-$version_win64.zip",
                 "extract_dir": "vkquake2-$version_win64"

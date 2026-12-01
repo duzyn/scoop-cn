@@ -1,5 +1,5 @@
 {
-    "version": "2.2.2",
+    "version": "2.2.3",
     "description": "Community-maintained, improved version of the VisualBoyAdvance Game Boy emulator",
     "homepage": "https://vba-m.com",
     "license": {
@@ -7,13 +7,13 @@
         "url": "http://www.gnu.org/licenses/gpl-2.0.html"
     },
     "architecture": {
-        "32bit": {
-            "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v2.2.2/visualboyadvance-m-Win-x86_32.zip",
-            "hash": "a436eeb59017356d0a4df692fff3601866f9216a139f23cf16f3a4f8ac450cba"
-        },
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v2.2.2/visualboyadvance-m-Win-x86_64.zip",
-            "hash": "a9a1fb05617d42bee75fe92c1820c05f98a28eb62acbfd2b10e6e3366f2733fb"
+            "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v2.2.3/visualboyadvance-m-Win-x86_64.zip",
+            "hash": "ad2def2d99b1bf07bd194a40f574ee3eb15401c7a7182507771bfa4d00435fc3"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v2.2.3/visualboyadvance-m-Win-ARM64.zip",
+            "hash": "db1c56cff8b19d1e673246cd6f49f9561ae269088406aae50a0b924ba77a7c0d"
         }
     },
     "pre_install": [
@@ -43,11 +43,11 @@
     },
     "autoupdate": {
         "architecture": {
-            "32bit": {
-                "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v$version/visualboyadvance-m-Win-x86_32.zip"
-            },
             "64bit": {
                 "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v$version/visualboyadvance-m-Win-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/visualboyadvance-m/visualboyadvance-m/releases/download/v$version/visualboyadvance-m-Win-ARM64.zip"
             }
         }
     }

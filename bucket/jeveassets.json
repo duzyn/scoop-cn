@@ -1,10 +1,10 @@
 {
-    "version": "jeveassets-8.1.2",
+    "version": "jeveassets-8.2.3",
     "homepage": "https://github.com/GoldenGnu/jeveassets",
     "license": "GPL-2.0-only",
     "description": "jEveAssets is an out-of-game asset manager for EVE Online, written in Java",
-    "url": "https://gh-proxy.org/https://github.com/GoldenGnu/jeveassets/releases/download/jeveassets-8.1.2/jeveassets-8.1.2.zip",
-    "hash": "f059d5b9e75ec3531b293560a3bd583d6285efa518757a90ec4e2462833a631b",
+    "url": "https://gh-proxy.org/https://github.com/GoldenGnu/jeveassets/releases/download/jeveassets-8.2.3/jeveassets-8.2.3.zip",
+    "hash": "b4b57715032e9560b926cdec86c9457d803d9db4975ccc1935a5309b28b0a935",
     "suggest": {
         "JRE": "temurin-jre"
     },
@@ -18,8 +18,8 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/GoldenGnu/jeveassets",
-        "regex": "tag/([\\w.-]+)"
+        "github": "https://api.github.com/repos/GoldenGnu/jeveassets/releases/latest",
+        "regex": "^([\\w.-]+)$"
     },
     "autoupdate": {
         "url": "https://gh-proxy.org/https://github.com/GoldenGnu/jeveassets/releases/download/$version/$version.zip"

@@ -1,26 +1,26 @@
 {
-    "version": "0.1.19",
+    "version": "0.1.23",
     "description": "Sokoban with a solver",
     "homepage": "https://github.com/ShenMian/sokoban-rs",
     "checkver": "github",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/ShenMian/sokoban-rs/releases/download/v0.1.19/sokoban-windows.zip",
-            "bin": "sokoban-windows/sokoban-rs.exe",
-            "hash": "20ad43ca484a1ca9561806687ae956ecd33bae4396e64d3b28e98e90525c8aec"
+            "url": "https://gh-proxy.org/https://github.com/ShenMian/sokoban-rs/releases/download/v0.1.23/sokoban-windows-x86_64.zip",
+            "bin": "sokoban-rs.exe",
+            "hash": "83c2e04f656c32b880a025e6d0d0daaedfc179abcdbc1603b2a30b456870e931"
         }
     },
     "shortcuts": [
         [
-            "sokoban-windows/sokoban-rs.exe",
+            "sokoban-rs.exe",
             "sokoban-rs"
         ]
     ],
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/ShenMian/sokoban-rs/releases/download/v$version/sokoban-windows.zip"
+                "url": "https://gh-proxy.org/https://github.com/ShenMian/sokoban-rs/releases/download/v$version/sokoban-windows-x86_64.zip"
             }
         }
     }
