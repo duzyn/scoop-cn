@@ -1,16 +1,16 @@
 {
-    "version": "3.2.0-RC3",
+    "version": "3.2.8",
     "description": "GNU Image Manipulation Program",
     "homepage": "https://www.gimp.org",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://mirrors.nju.edu.cn/gimp/gimp/v3.2/windows/gimp-3.2.0-RC3-setup.exe",
-            "hash": "98a28f2b2606c60aa689be6c733bf1e157f1391e34ba901f9de1cdde913e0047"
+            "url": "https://mirrors.nju.edu.cn/gimp/gimp/v3.2/windows/gimp-3.2.8-setup.exe",
+            "hash": "1d78874295661d791eaf149982e9b3564888631ea29186da5ff99e8114020a5b"
         },
         "arm64": {
-            "url": "https://mirrors.nju.edu.cn/gimp/gimp/v3.2/windows/gimp-3.2.0-RC3-setup.exe",
-            "hash": "98a28f2b2606c60aa689be6c733bf1e157f1391e34ba901f9de1cdde913e0047"
+            "url": "https://mirrors.nju.edu.cn/gimp/gimp/v3.2/windows/gimp-3.2.8-setup.exe",
+            "hash": "1d78874295661d791eaf149982e9b3564888631ea29186da5ff99e8114020a5b"
         }
     },
     "installer": {
@@ -71,7 +71,21 @@
     ],
     "checkver": {
         "url": "https://testing.gimp.org/downloads/devel/",
-        "regex": "The current development release of GIMP is \\<b\\>([\\w.-]+)"
+        "script": [
+            "if ($page -match 'No recent development version of GIMP available') {",
+            "    if ($page -match 'stable GIMP (?<version>\\d+(?:\\.\\d+)+) release') {",
+            "        return $matches['version']",
+            "    }",
+            "    error 'No recent development and stable version of GIMP available.'",
+            "    return ''",
+            "}",
+            "if ($page -match 'The current development release of GIMP is \\<b\\>(?<version>[\\w.-]+)') {",
+            "    return $matches['version']",
+            "}",
+            "error 'No recent development version of GIMP available.'",
+            "return ''"
+        ],
+        "regex": "^(\\d+(?:\\.\\d+)+(-\\w+)?)$"
     },
     "autoupdate": {
         "url": "https://mirrors.nju.edu.cn/gimp/gimp/v$majorVersion.$minorVersion/windows/gimp-$matchHead$matchTail-setup.exe",

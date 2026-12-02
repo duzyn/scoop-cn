@@ -1,5 +1,5 @@
 {
-    "version": "2026.712.43005",
+    "version": "2026.1201.222105",
     "description": "A Gamestream host for Moonlight",
     "homepage": "https://github.com/SunshineStream/Sunshine",
     "license": "GPL-3.0-only",
@@ -9,8 +9,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/SunshineStream/Sunshine/releases/download/v2026.712.43005/Sunshine-Windows-AMD64-portable.zip",
-            "hash": "2cf72e6b0e4d1efdecedd426c9a2ad2e0b36413fd22e3f5cab619cccc78a83e3"
+            "url": "https://gh-proxy.org/https://github.com/SunshineStream/Sunshine/releases/download/v2026.1201.222105/Sunshine-Windows-AMD64-lite.zip",
+            "hash": "f7baa78056dea5ae37f755cfdf55d9c3156663130744560226a702773d504cdc"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/SunshineStream/Sunshine/releases/download/v2026.1201.222105/Sunshine-Windows-ARM64-lite.zip",
+            "hash": "f66d494c385dd5edb7a7af97ae01869afa0e4edff0b91c57b3c386c28fa135fa"
         }
     },
     "extract_dir": "Sunshine",
@@ -35,7 +39,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/SunshineStream/Sunshine/releases/download/v$version/Sunshine-Windows-AMD64-portable.zip"
+                "url": "https://gh-proxy.org/https://github.com/SunshineStream/Sunshine/releases/download/v$version/Sunshine-Windows-AMD64-lite.zip"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/SunshineStream/Sunshine/releases/download/v$version/Sunshine-Windows-ARM64-lite.zip"
             }
         }
     }

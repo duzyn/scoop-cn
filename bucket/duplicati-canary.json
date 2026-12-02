@@ -1,8 +1,11 @@
 {
-    "version": "2.0.7.103_canary_2024-04-19",
+    "version": "2.4.1.104_canary_2026-11-28",
     "homepage": "https://www.duplicati.com/",
     "description": "A free, open source, backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers. This is the Canary release.",
-    "license": "LGPL-2.1",
+    "license": {
+        "identifier": "MIT,Proprietary",
+        "url": "https://gh-proxy.org/https://raw.githubusercontent.com/duplicati/duplicati/refs/heads/master/LICENSE"
+    },
     "notes": [
         "If you want Dupilicati to run at the startup of your system, run: (requires administrator privileges)",
         "start \"$dir\\Duplicati.WindowsService.exe\" -Verb 'RunAs' -ArgumentList 'install'",
@@ -10,8 +13,18 @@
         "To remove Duplicati from startup, run: (requires administrator privileges)",
         "start \"$dir\\Duplicati.WindowsService.exe\" -Verb 'RunAs' -ArgumentList 'uninstall'"
     ],
-    "url": "https://gh-proxy.org/https://github.com/duplicati/duplicati/releases/download/v2.0.7.103-2.0.7.103_canary_2024-04-19/duplicati-2.0.7.103_canary_2024-04-19.zip",
-    "hash": "3305708527a7bce7228adcaf642a7c3b525479ea7a4674bc4dd833fe40996cb8",
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/duplicati/duplicati/releases/download/v2.4.1.104_canary_2026-11-28/duplicati-2.4.1.104_canary_2026-11-28-win-x64-gui.zip",
+            "hash": "f20d593c0312a8d209aff11019446800708c44039578b6ae3704cfa69a10eb89",
+            "extract_dir": "duplicati-2.4.1.104_canary_2026-11-28-win-x64-gui"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/duplicati/duplicati/releases/download/v2.4.1.104_canary_2026-11-28/duplicati-2.4.1.104_canary_2026-11-28-win-arm64-gui.zip",
+            "hash": "457c0646707069b08f5c3dd77c0f2f77959aa5be75b6619892fb83e0b476e733",
+            "extract_dir": "duplicati-2.4.1.104_canary_2026-11-28-win-arm64-gui"
+        }
+    },
     "bin": [
         "Duplicati.CommandLine.exe",
         [
@@ -36,10 +49,20 @@
         "}"
     ],
     "checkver": {
-        "url": "https://github.com/duplicati/duplicati/tags",
-        "regex": "v(?<half>[\\d.]+)-([\\d.]+_canary_[\\d-]+)"
+        "github": "https://api.github.com/repos/duplicati/duplicati/releases",
+        "jsonpath": "$[?(@.tag_name =~ /_canary_/)].tag_name",
+        "regex": "v([\\d.]+_canary_[\\d-]+)"
     },
     "autoupdate": {
-        "url": "https://gh-proxy.org/https://github.com/duplicati/duplicati/releases/download/v$matchHalf-$version/duplicati-$version.zip"
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/duplicati/duplicati/releases/download/v$version/duplicati-$version-win-x64-gui.zip",
+                "extract_dir": "duplicati-$version-win-x64-gui"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/duplicati/duplicati/releases/download/v$version/duplicati-$version-win-arm64-gui.zip",
+                "extract_dir": "duplicati-$version-win-arm64-gui"
+            }
+        }
     }
 }

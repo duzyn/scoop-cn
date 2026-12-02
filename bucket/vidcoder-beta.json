@@ -1,13 +1,17 @@
 {
-    "version": "13.3-beta",
+    "version": "13.15-beta",
     "description": "DVD/Blu-ray ripping and video transcoding tool that uses HandBrake as its encoding engine.",
     "homepage": "https://vidcoder.net",
     "license": "GPL-2.0-only",
-    "notes": "VidCoder Settings are stored in \"%APPDATA%\\VidCoder\\VidCoder.sqlite\"",
+    "notes": "VidCoder Settings are stored in \"%APPDATA%\\VidCoder-Beta\\VidCoder.sqlite\"",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/RandomEngy/VidCoder/releases/download/v13.3-beta/VidCoder-13.3-beta-Portable.exe#/dl.7z",
-            "hash": "c3c01fe480126b360ef38b266a326e926ce65cf743fcdf706844e5bb0ef1f247"
+            "url": "https://gh-proxy.org/https://github.com/RandomEngy/VidCoder/releases/download/v13.15-beta/VidCoder-13.15-Beta-x64-Portable.exe#/dl.7z",
+            "hash": "9fac7a2692ad2d6fc6464e12207665a8a70afbcdc53b7a4c5207b1619e6e1e0d"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/RandomEngy/VidCoder/releases/download/v13.15-beta/VidCoder-13.15-Beta-arm64-Portable.exe#/dl.7z",
+            "hash": "366adc50c495d2393c1c8d0a2cb3ba45a5c3b40f0a7c782edb373e673c59b67b"
         }
     },
     "bin": [
@@ -30,7 +34,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/RandomEngy/VidCoder/releases/download/v$version/VidCoder-$version-Portable.exe#/dl.7z"
+                "url": "https://gh-proxy.org/https://github.com/RandomEngy/VidCoder/releases/download/v$version/VidCoder-$matchHead-Beta-x64-Portable.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/RandomEngy/VidCoder/releases/download/v$version/VidCoder-$matchHead-Beta-arm64-Portable.exe#/dl.7z"
             }
         }
     }

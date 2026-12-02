@@ -35,8 +35,8 @@
         ]
     },
     "checkver": {
-        "url": "https://github.com/composer/composer/releases",
-        "regex": "tag/(1\\.[\\d.]+)[^-]"
+        "url": "https://getcomposer.org/versions",
+        "jsonpath": "$['1'][0].version"
     },
     "autoupdate": {
         "url": "https://getcomposer.org/download/$version/composer.phar",
