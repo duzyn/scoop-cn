@@ -1,5 +1,5 @@
 {
-    "version": "20261130",
+    "version": "20261202",
     "description": "Open source home theater/media center software and entertainment hub for digital media",
     "homepage": "https://kodi.tv/",
     "license": "GPL-2.0-or-later",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://mirrors.tuna.tsinghua.edu.cn/kodi/nightlies/windows/win64/master/KodiSetup-20261130-ad81c76a-master-x64.exe#/dl.7z",
-            "hash": "0145f0877dde58ddbc708fe72a6901a8dffed7b1303e3a186b3adfbaa1d3a796"
+            "url": "https://mirrors.tuna.tsinghua.edu.cn/kodi/nightlies/windows/win64/master/KodiSetup-20261202-12432b7d-master-x64.exe#/dl.7z",
+            "hash": "91955526543150d3bffa69d4e474a56aea58968b85cb67128a8f1586e88c6b16"
         },
         "32bit": {
-            "url": "https://mirrors.tuna.tsinghua.edu.cn/kodi/nightlies/windows/win32/master/KodiSetup-20261130-ad81c76a-master-x86.exe#/dl.7z",
-            "hash": "1f6bfd23801ed92b4f08d7cf68f60d7b9b06ce9d7d4f51b2a92926b83fcffc6a"
+            "url": "https://mirrors.tuna.tsinghua.edu.cn/kodi/nightlies/windows/win32/master/KodiSetup-20261202-12432b7d-master-x86.exe#/dl.7z",
+            "hash": "a79c0b0a8d6094c3e3a9d8ea0215831d539031c0508fa757e364a7f71494562d"
         }
     },
     "post_install": "'$PLUGINSDIR', '$TEMP', 'AppxManifest.xml', 'Uninstall.exe' | ForEach-Object { Remove-Item \"$dir\\$_\" -Recurse -Force }",

@@ -1,13 +1,13 @@
 {
-    "version": "1.2.320.2019",
+    "version": "1.2.321.2020",
     "homepage": "https://www.grammarly.com/",
     "description": "An AI-powered grammar assistant and plagiarism detector that helps with improving writing in english.",
     "license": {
         "identifier": "Freeware",
         "url": "https://www.grammarly.com/terms"
     },
-    "url": "https://download-windows.grammarly.com/versions/1.2.320.2019/GrammarlyInstaller.exe",
-    "hash": "16f113b836670ac8acf42b27cff5317f2350c88c9e7583ede5f2de63f6899fea",
+    "url": "https://download-windows.grammarly.com/versions/1.2.321.2020/GrammarlyInstaller.exe",
+    "hash": "61f056a0f435166250bb2d3ba0cc137fa38af1f2c33084ba1d23e40c4caf4dd3",
     "pre_install": [
         "Start-Process \"$dir\\GrammarlyInstaller.exe\" -Args '/S'",
         "while (!(Test-Path \"$env:LOCALAPPDATA\\Grammarly\\DesktopIntegrations\\Uninstall.exe\")) {",

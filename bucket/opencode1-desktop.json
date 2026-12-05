@@ -1,7 +1,7 @@
 {
     "version": "1.19.6",
     "description": "The open source AI coding agent.",
-    "homepage": "https://opencode.ai/",
+    "homepage": "https://opencode.ai/v1/docs/ide/",
     "license": "MIT",
     "architecture": {
         "64bit": {
@@ -22,18 +22,5 @@
             "OpenCode.exe",
             "OpenCode"
         ]
-    ],
-    "checkver": {
-        "github": "https://github.com/anomalyco/opencode"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/anomalyco/opencode/releases/download/v$version/opencode-desktop-win-x64.exe#/dl.7z"
-            },
-            "arm64": {
-                "url": "https://gh-proxy.org/https://github.com/anomalyco/opencode/releases/download/v$version/opencode-desktop-win-arm64.exe#/dl.7z"
-            }
-        }
-    }
+    ]
 }
