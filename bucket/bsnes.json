@@ -20,10 +20,7 @@
         "Firmware",
         "settings.bml"
     ],
-    "checkver": {
-        "github": "https://github.com/bsnes-emu/bsnes",
-        "regex": ".*bsnes_v(?<version>[\\d\\w.]+)-windows.zip"
-    },
+    "checkver": "github",
     "autoupdate": {
         "url": "https://gh-proxy.org/https://github.com/bsnes-emu/bsnes/releases/download/v$version/bsnes_v$version-windows.zip",
         "extract_dir": "bsnes_v$version-windows"

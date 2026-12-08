@@ -1,5 +1,5 @@
 {
-    "version": "1.0.0-beta.17",
+    "version": "1.3.0",
     "description": "Official standalone command-line tool for installing and managing Unity Editors and modules from a terminal (beta version).",
     "homepage": "https://docs.unity.com/en-us/unity-cli/use-unity-cli",
     "license": {
@@ -8,19 +8,18 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.0.0-beta.17/unity-windows-x64.exe#/unity.exe",
-            "hash": "835bcfedb009d766e235dbc9cffdc88432ad21d50c30efb20ed4072b2b0325d9"
+            "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.3.0/unity-windows-x64.exe#/unity.exe",
+            "hash": "30842a29752a182fc618106bf376385659cb1b64b1fc295da4a2ca047df0d107"
         },
         "arm64": {
-            "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.0.0-beta.17/unity-windows-arm64.exe#/unity.exe",
-            "hash": "cc6ed55b48ec8809486f1997f4a4f6f2ddd45639533f8523589cfa22eb42b3a6"
+            "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.3.0/unity-windows-arm64.exe#/unity.exe",
+            "hash": "f2f1be0231950c08bb80ce3c8bed318376568bd55b9a95946fc1dcabb7627d83"
         }
     },
     "bin": "unity.exe",
     "checkver": {
         "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/latest-beta.json",
-        "jsonpath": "$.version",
-        "regex": "(\\d+(?:\\.\\d+)+-beta\\.\\d+)"
+        "jsonpath": "$.version"
     },
     "autoupdate": {
         "architecture": {

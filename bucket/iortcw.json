@@ -70,8 +70,8 @@
     },
     "persist": "Main",
     "checkver": {
-        "github": "https://github.com/iortcw/iortcw",
-        "regex": "/releases/tag/(?:v|V)?([\\w.]+)"
+        "github": "https://api.github.com/repos/iortcw/iortcw/releases/latest",
+        "regex": "([\\w.]+)"
     },
     "autoupdate": {
         "architecture": {
