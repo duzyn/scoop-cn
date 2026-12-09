@@ -1,0 +1,57 @@
+{
+    "version": "20261207220815-7a2b317",
+    "description": "Nintendo DS emulator aiming for fast and accurate emulation (nightly build)",
+    "homepage": "https://melonds.kuribo64.net/",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/melonDS-emu/melonDS/blob/master/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://melonds.kuribo64.net/nightly/47930727186/melonDS-windows-x86_64.zip",
+            "hash": "8be5d6594ab3a83907a8faddb6ee6c9696c284a4bcdf88029e519cfbdcd92885"
+        },
+        "arm64": {
+            "url": "https://melonds.kuribo64.net/nightly/47930727186/melonDS-windows-arm64.zip",
+            "hash": "2f0e797dfa41a937c0acc6b525877d5de37acdb695725d98444d4080463630f1"
+        }
+    },
+    "bin": [
+        [
+            "melonDS.exe",
+            "melonds-nightly"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "melonDS.exe",
+            "melonDS (nightly)"
+        ]
+    ],
+    "persist": "portable",
+    "checkver": {
+        "github": "https://api.github.com/repos/melonDS-emu/melonDS/actions/workflows/build-windows.yml/runs?branch=master&event=push&status=success",
+        "script": [
+            "$nightlies = (Invoke-WebRequest 'https://melonds.kuribo64.net/nightlies.php' -UseBasicParsing).Content",
+            "$run = (ConvertFrom-Json $page).workflow_runs.Where({ $nightlies -match \"nightly/$($_.id)/melonDS-windows-x86_64\\.zip\" })[0]",
+            "$time = ([datetime]$run.created_at).ToUniversalTime().ToString('yyyyMMddHHmmss')",
+            "Write-Output \"$time $($run.id) $($run.head_sha)\""
+        ],
+        "regex": "(?<time>\\d{14}) (?<run>\\d+) (?<commit>[a-f\\d]{7})",
+        "replace": "${time}-${commit}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://melonds.kuribo64.net/nightly/$matchRun/melonDS-windows-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://melonds.kuribo64.net/nightly/$matchRun/melonDS-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://melonds.kuribo64.net/nightlies.php",
+            "regex": "$matchRun/$basename\">[^<]+</a></td><td class=\"c1\">[^<]+</td><td class=\"c1\">$sha256"
+        }
+    }
+}
