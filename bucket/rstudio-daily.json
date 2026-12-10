@@ -1,13 +1,13 @@
 {
-    "version": "2026.12.0-297",
+    "version": "2026.12.0-299",
     "description": "An IDE for R with console, syntax-highlighting, editor that supports direct code execution, as well as tools for plotting, history, debugging and workspace management.",
     "homepage": "https://www.rstudio.com/",
     "license": "AGPL-3.0-only",
     "depends": "r",
     "architecture": {
         "64bit": {
-            "url": "https://s3.amazonaws.com/rstudio-ide-build/electron/windows/RStudio-2026.12.0-297.exe#/dl.7z",
-            "hash": "c24e06cbb87a4f97a70b2cd4f69f52d63bf1b5c4c1f15b6945659e0926d9e779",
+            "url": "https://s3.amazonaws.com/rstudio-ide-build/electron/windows/RStudio-2026.12.0-299.exe#/dl.7z",
+            "hash": "6aba64240d724ce030843a256eff072bb8358b775ca9d12d62bc7e8385933448",
             "post_install": [
                 "Remove-Item \"$dir\\`$*\" -Recurse",
                 "if (!(Test-Path \"$env:Appdata\\RStudio\")) {",

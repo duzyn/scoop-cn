@@ -1,5 +1,5 @@
 {
-    "version": "20261125233646-657546a",
+    "version": "20261209.2",
     "description": "Xbox 360 Emulator Research Project (xenia-canary fork)",
     "homepage": "https://github.com/has207/xenia-edge/",
     "license": {
@@ -11,8 +11,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/has207/xenia-edge/releases/download/657546a/xenia_edge_windows.zip",
-            "hash": "fb47cb34f21692314eddb869d304260c3174e14afc01b7afa18cf051c77ce171"
+            "url": "https://gh-proxy.org/https://github.com/has207/xenia-edge/releases/download/20261209.2/xenia_edge_20261209.2_windows.zip",
+            "hash": "7d1a8ac2d00c1e3dcd87e551bc884716fde33ac9d033ac6b062e80276cfe110c"
         }
     },
     "pre_install": [
@@ -38,29 +38,22 @@
     "persist": [
         "cache",
         "cache_host",
+        "compatibility",
         "config",
         "content",
         "library",
         "patches",
+        "plugins",
         "screenshots",
+        "system",
+        "xefu",
         "xenia-edge.config.toml"
     ],
-    "checkver": {
-        "url": "https://github.com/has207/xenia-edge/releases.atom",
-        "script": [
-            "$xml = [xml]$page",
-            "$entry = ($xml.feed.entry | Sort-Object -Descending { $_.updated })[0]",
-            "$updated = $entry.updated",
-            "$commit = ($entry.link.href -split '/')[-1]",
-            "Write-Output \"$updated $commit\""
-        ],
-        "regex": "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})T(?<hour>\\d{2}):(?<minute>\\d{2}):(?<second>\\d{2})Z (?<commit>[a-f0-9]+)",
-        "replace": "${year}${month}${day}${hour}${minute}${second}-${commit}"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/has207/xenia-edge/releases/download/$matchCommit/xenia_edge_windows.zip"
+                "url": "https://gh-proxy.org/https://github.com/has207/xenia-edge/releases/download/$version/xenia_edge_$version_windows.zip"
             }
         }
     }

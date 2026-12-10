@@ -22,14 +22,22 @@
         "       Write-Host \"Migrating AppData...\" -ForegroundColor yellow",
         "       Copy-Item -Path \"$env:USERPROFILE\\Documents\\Xenia\\*\" -Destination \"$persist_dir\" -Recurse",
         "       New-Item \"$dir\\recent.toml\" -ItemType File | Out-Null",
-        "       New-Item \"$dir\\xconfig.settings\" -ItemType File | Out-Null",
         "       Rename-Item \"$persist_dir\\xenia.config.toml\" -NewName \"xenia-canary.config.toml\"",
         "       Remove-Item -Path \"$env:USERPROFILE\\Documents\\Xenia\" -Recurse",
         "   } else {",
         "       New-Item \"$dir\\recent.toml\" -ItemType File | Out-Null",
-        "       New-Item \"$dir\\xconfig.settings\" -ItemType File | Out-Null",
         "       New-Item \"$dir\\xenia-canary.config.toml\" -ItemType File | Out-Null",
         "   }",
+        "}",
+        "$xconfig = \"$persist_dir\\xconfig.settings\"",
+        "if ((Test-Path $xconfig) -and !(Get-Item $xconfig).Length) { Remove-Item $xconfig }",
+        "if (Test-Path $xconfig) {",
+        "   New-Item \"$dir\\xconfig.settings\" -ItemType HardLink -Value $xconfig | Out-Null",
+        "}"
+    ],
+    "pre_uninstall": [
+        "if ((Test-Path \"$dir\\xconfig.settings\") -and !(Test-Path \"$persist_dir\\xconfig.settings\")) {",
+        "   Copy-Item \"$dir\\xconfig.settings\" \"$persist_dir\"",
         "}"
     ],
     "bin": "xenia_canary.exe",
@@ -41,24 +49,23 @@
     ],
     "persist": [
         "cache",
+        "cache0",
+        "cache1",
         "cache_host",
         "content",
         "patches",
+        "plugins",
         "screenshots",
         "recent.toml",
-        "xconfig.settings",
         "xenia-canary.config.toml"
     ],
     "checkver": {
         "url": "https://github.com/xenia-canary/xenia-canary/releases.atom",
         "script": [
-            "$xml = [xml]$page",
-            "$updated = ($xml.feed.entry | Where-Object {$_.title -ne 'canary_experimental'} | Sort-Object -Descending { $_.updated })[0].updated",
-            "$title = ($xml.feed.entry | Where-Object {$_.title -ne 'canary_experimental'} | Sort-Object -Descending { $_.updated })[0].title",
-            "Write-Output \"$updated $title\""
+            "$entry = ([xml]$page).feed.entry | Where-Object { $_.link.href -match '/releases/tag/[a-f0-9]+$' } | Sort-Object -Descending { $_.updated } | Select-Object -First 1",
+            "Write-Output \"$($entry.updated -replace '\\D')-$(($entry.link.href -split '/')[-1])\""
         ],
-        "regex": "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})T(?<hour>\\d{2}):(?<minute>\\d{2}):(?<second>\\d{2})Z (?<commit>[a-f0-9]+)_canary_experimental",
-        "replace": "${year}${month}${day}${hour}${minute}${second}-${commit}"
+        "regex": "^(\\d{14}-(?<commit>[a-f0-9]+))$"
     },
     "autoupdate": {
         "architecture": {

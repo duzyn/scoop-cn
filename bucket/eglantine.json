@@ -1,0 +1,67 @@
+{
+    "version": "20261209042729-aeb37f6",
+    "description": "Open source Nintendo Switch 2 emulator (forked from Eden)",
+    "homepage": "https://eglantine-emu.org/",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/Eglantine-Community/Eglantine/blob/nx2/LICENSE.txt"
+    },
+    "notes": [
+        "ATTENTION: Eglantine needs decryption keys to run games, and firmware for some of them.",
+        "Learn more at https://docs.eglantine-emu.org/user/QuickStart"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261209/eglantine-windows-x86_64-pgo.zip",
+            "hash": "ba78af9e237c0fe5460e5f1c01cc48777f7c8368fb5f1bfd44dca1d034c7e4b8"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\")) {",
+        "   New-item \"$persist_dir\" -ItemType Directory | Out-Null",
+        "   New-item \"$persist_dir\\user\" -ItemType Directory | Out-Null",
+        "   if (Test-Path \"$env:APPDATA\\eglantine\") {",
+        "       Write-host \"Migrating AppData...\" -ForegroundColor yellow",
+        "       Copy-Item -Path \"$env:APPDATA\\eglantine\\*\" -Destination \"$persist_dir\\user\" -Recurse",
+        "       Remove-Item -Path \"$env:APPDATA\\eglantine\" -Recurse -Force",
+        "   }",
+        "   if (Test-Path \"$persist_dir\\user\\config\\qt-config.ini\") {",
+        "       (Get-Content -Path \"$persist_dir\\user\\config\\qt-config.ini\" -Encoding UTF8).Replace('check_for_updates\\default=true', 'check_for_updates\\default=false').Replace('check_for_updates=true', 'check_for_updates=false') | Set-Content -Path \"$persist_dir\\user\\config\\qt-config.ini\" -Encoding UTF8",
+        "   } else {",
+        "       New-Item \"$persist_dir\\user\\config\" -ItemType Directory -Force | Out-Null",
+        "       '[UI]', 'check_for_updates\\default=false', 'check_for_updates=false' | Set-Content -Path \"$persist_dir\\user\\config\\qt-config.ini\"",
+        "   }",
+        "}"
+    ],
+    "bin": [
+        "eglantine.exe",
+        [
+            "eden-cli.exe",
+            "eglantine-cli"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "eglantine.exe",
+            "Eglantine"
+        ]
+    ],
+    "persist": "user",
+    "checkver": {
+        "github": "https://api.github.com/repos/Eglantine-Community/Eglantine/releases",
+        "script": [
+            "$release = (ConvertFrom-Json $page).Where({ $_.tag_name -like 'daily-*' })[0]",
+            "$time = ([datetime]$release.published_at).ToUniversalTime().ToString('yyyyMMddHHmmss')",
+            "Write-Output \"$time $($release.tag_name) $($release.target_commitish)\""
+        ],
+        "regex": "(?<time>\\d{14}) daily-(?<date>\\d{8}) (?<commit>[a-f\\d]{7})",
+        "replace": "${time}-${commit}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/Eglantine-Community/Eglantine/releases/download/daily-$matchDate/eglantine-windows-x86_64-pgo.zip"
+            }
+        }
+    }
+}

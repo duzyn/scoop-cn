@@ -1,13 +1,13 @@
 {
-    "version": "1.2.322.2021",
+    "version": "1.2.323.2022",
     "homepage": "https://www.grammarly.com/",
     "description": "An AI-powered grammar assistant and plagiarism detector that helps with improving writing in english.",
     "license": {
         "identifier": "Freeware",
         "url": "https://www.grammarly.com/terms"
     },
-    "url": "https://download-windows.grammarly.com/versions/1.2.322.2021/GrammarlyInstaller.exe",
-    "hash": "daefb30818e989d5768f9595524f20931ebb441749440b619a8b9473d5ebae64",
+    "url": "https://download-windows.grammarly.com/versions/1.2.323.2022/GrammarlyInstaller.exe",
+    "hash": "c9b6fcf4e3cad3bb0b4689f9e108749f449bc4277d06ca83257feee7a4c86f20",
     "pre_install": [
         "Start-Process \"$dir\\GrammarlyInstaller.exe\" -Args '/S'",
         "while (!(Test-Path \"$env:LOCALAPPDATA\\Grammarly\\DesktopIntegrations\\Uninstall.exe\")) {",

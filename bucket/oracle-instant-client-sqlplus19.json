@@ -1,5 +1,5 @@
 {
-    "version": "19.32.0.0.0",
+    "version": "19.33.0.0.0",
     "description": "The SQL*Plus command line tool for SQL and PL/SQL queries with Oracle Instant Client.",
     "homepage": "https://www.oracle.com/database/technologies/instant-client.html",
     "license": {
@@ -9,15 +9,15 @@
     "depends": "oracle-instant-client19",
     "architecture": {
         "64bit": {
-            "url": "https://download.oracle.com/otn_software/nt/instantclient/1932000/instantclient-sqlplus-windows.x64-19.32.0.0.0dbru.zip",
-            "hash": "5ec590c65ceaff3fe5bc81eef8ce7a624c6e03d6ab94c7daa9554fd384550c4a"
+            "url": "https://download.oracle.com/otn_software/nt/instantclient/1933000/instantclient-sqlplus-windows.x64-19.33.0.0.0dbru.zip",
+            "hash": "fb3404d9da52dba9dd6a4421686489c6fed6865de25b8c699bc88dd62d7c1935"
         },
         "32bit": {
-            "url": "https://download.oracle.com/otn_software/nt/instantclient/1932000/instantclient-sqlplus-nt-19.32.0.0.0dbru.zip",
-            "hash": "6452d430635abbb2676f98e6a6f9d72dacc8266f995903cfefbf81a526d38c4b"
+            "url": "https://download.oracle.com/otn_software/nt/instantclient/1933000/instantclient-sqlplus-nt-19.33.0.0.0dbru.zip",
+            "hash": "3b2b5c5b7935096da3df4af8c76251f61d507f1cb9a7707954969fafeb8b1f80"
         }
     },
-    "extract_dir": "instantclient_19_32",
+    "extract_dir": "instantclient_19_33",
     "pre_install": [
         "$instantclient = currentdir 'oracle-instant-client19'",
         "Copy-Item -Path \"$dir\\*\" -Destination \"$instantclient\" -Force -Recurse | Out-Null"

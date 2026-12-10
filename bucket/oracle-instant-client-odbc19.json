@@ -1,5 +1,5 @@
 {
-    "version": "19.32.0.0.0",
+    "version": "19.33.0.0.0",
     "description": "Additional libraries for enabling ODBC applications with Oracle Instant Client.",
     "homepage": "https://www.oracle.com/database/technologies/instant-client.html",
     "license": {
@@ -9,15 +9,15 @@
     "depends": "oracle-instant-client19",
     "architecture": {
         "64bit": {
-            "url": "https://download.oracle.com/otn_software/nt/instantclient/1932000/instantclient-odbc-windows.x64-19.32.0.0.0dbru.zip",
-            "hash": "49ee037d8450ad294855cea74fedc4e06d4d076061d89cff3ed531520513beaf"
+            "url": "https://download.oracle.com/otn_software/nt/instantclient/1933000/instantclient-odbc-windows.x64-19.33.0.0.0dbru.zip",
+            "hash": "9522dc1e8aaa56b68e25936618e7f2de71cb221a37013d924a8a4b351f8136a7"
         },
         "32bit": {
-            "url": "https://download.oracle.com/otn_software/nt/instantclient/1932000/instantclient-odbc-nt-19.32.0.0.0dbru.zip",
-            "hash": "bf09870b9d08c29b0667664130c2129a1339c757bd093a85a674576ab5ed4759"
+            "url": "https://download.oracle.com/otn_software/nt/instantclient/1933000/instantclient-odbc-nt-19.33.0.0.0dbru.zip",
+            "hash": "369779b9b362009b49c105aceb83b36985371aa210351eae285327c3d49ec15f"
         }
     },
-    "extract_dir": "instantclient_19_32",
+    "extract_dir": "instantclient_19_33",
     "pre_install": [
         "$instantclient = currentdir 'oracle-instant-client19'",
         "Copy-Item -Path \"$dir\\*\" -Destination \"$instantclient\" -Force -Recurse | Out-Null"
