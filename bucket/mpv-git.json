@@ -1,5 +1,5 @@
 {
-    "version": "202612101243",
+    "version": "202612120037",
     "description": "A free, open source, and cross-platform media player",
     "homepage": "https://mpv.io",
     "license": "LGPL-2.1-or-later,GPL-2.0-or-later",
@@ -12,12 +12,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/zhongfly/mpv-winbuild/releases/download/2026-12-10-afd386480c/mpv-x86_64-20261210-git-afd386480c.7z",
-            "hash": "91cfd823e7e73afeeb9e6720890b1e86c83c48007accdbd911d478d67bcb8b99"
+            "url": "https://gh-proxy.org/https://github.com/zhongfly/mpv-winbuild/releases/download/2026-12-12-55de5f1627/mpv-x86_64-20261212-git-55de5f1627.7z",
+            "hash": "a66f7a57c0a4bf7d33d7e074bd12bf60647de7b07efe66eb5b826116ac124c59"
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/zhongfly/mpv-winbuild/releases/download/2026-12-10-afd386480c/mpv-aarch64-20261210-git-afd386480c.7z",
-            "hash": "406571ba5fae7fd48459466d6e7887afe6b831febd86be8e70f77124f7384103"
+            "url": "https://gh-proxy.org/https://github.com/zhongfly/mpv-winbuild/releases/download/2026-12-12-55de5f1627/mpv-aarch64-20261212-git-55de5f1627.7z",
+            "hash": "9ea8e26700ff3b6ddad4f06eeb10afb3a1402c18396741662f6216dda36f5ade"
         }
     },
     "pre_install": "'updater.bat', 'installer' | ForEach-Object { Remove-Item \"$dir\\$_\" -Recurse }",
