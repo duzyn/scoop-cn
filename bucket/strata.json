@@ -1,0 +1,33 @@
+{
+    "version": "0.2.30",
+    "description": "Desktop app for chat, code and image input with OpenAI- and Anthropic-compatible localhost APIs.",
+    "homepage": "https://github.com/Niko1221/Strata",
+    "license": "MIT",
+    "suggest": {
+        "Microsoft Edge WebView2": "webview2"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/Niko1221/Strata/releases/download/v0.2.30/Strata-0.2.30-windows-x64-setup.exe#/dl.7z",
+            "hash": "bf911967014923bd589d0d4e641b8b3f2635845e7abb62a42c855f78a0495c69"
+        }
+    },
+    "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse -Force -ErrorAction Ignore",
+    "shortcuts": [
+        [
+            "strata-desktop.exe",
+            "Strata"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/Niko1221/Strata/releases/download/v$version/Strata-$version-windows-x64-setup.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
