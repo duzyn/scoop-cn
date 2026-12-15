@@ -1,5 +1,5 @@
 {
-    "version": "12.11.14",
+    "version": "12.12.1",
     "homepage": "https://www.goodsync.com",
     "description": "Simple and secure file backup/synchronization software.",
     "license": {
@@ -7,7 +7,7 @@
         "url": "https://www.goodsync.com/license"
     },
     "url": "https://www.goodsync.com/download/GoodSync-Setup.exe",
-    "hash": "b087f8c462d624068bbad64387609e9b31f0106524f70a389cef900a8c9746f3",
+    "hash": "d32922bf0acf12055f533b79f2956d779eaba241bf7fb85464201e6e268d3e19",
     "pre_install": [
         "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }",
         "Start-Process \"$dir\\GoodSync-Setup.exe\" -Wait -ArgumentList '/S' -Verb RunAs",
