@@ -1,16 +1,16 @@
 {
-    "version": "2026.12.16",
+    "version": "2026.12.17",
     "description": "Command-line program to download image-galleries and -collections from several image hosting sites.",
     "homepage": "https://github.com/mikf/gallery-dl",
     "license": "GPL-2.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/gdl-org/builds/releases/download/2026.12.16/gallery-dl_windows.exe#/gallery-dl.exe",
-            "hash": "a2bbb61467fed2c350271af61ee7d36f6afab110373222100d427446c002a2b7"
+            "url": "https://gh-proxy.org/https://github.com/gdl-org/builds/releases/download/2026.12.17/gallery-dl_windows.exe#/gallery-dl.exe",
+            "hash": "ccebe2c15db46088a0295040ff2324fcbd9f93a87ad399a1a11d4964a7138168"
         },
         "32bit": {
-            "url": "https://gh-proxy.org/https://github.com/gdl-org/builds/releases/download/2026.12.16/gallery-dl_windows_x86.exe#/gallery-dl.exe",
-            "hash": "f65d6ecd470226442c4357049937051ce740c91e1c8b7c5cec3cc502abd22192"
+            "url": "https://gh-proxy.org/https://github.com/gdl-org/builds/releases/download/2026.12.17/gallery-dl_windows_x86.exe#/gallery-dl.exe",
+            "hash": "cd76e6a51e5f2187329fd539c6c5fcde7b3b94f09e25182bb4b77b4a775aadd5"
         }
     },
     "pre_install": "if (-not (Test-Path \"$persist_dir\\gallery-dl.conf\")) { Set-Content \"$dir\\gallery-dl.conf\" '{}' -Encoding Ascii | Out-Null }",
