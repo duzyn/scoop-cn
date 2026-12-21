@@ -1,5 +1,5 @@
 {
-    "version": "2.6.5",
+    "version": "2.6.6",
     "description": "The open source AI coding agent",
     "homepage": "https://opencode.ai",
     "license": "MIT",
@@ -10,40 +10,37 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/anomalyco/opencode/releases/download/v2.6.5/opencode-desktop-win-x64.exe#/dl.7z",
-            "hash": "2a0d9d92c8574cd424ba356f2e9ac8a8799597a90018a1415535c07dafe76ede"
+            "url": "https://opencode.ai/files/bin/2.6.6/opencode-desktop-win-x64.zip",
+            "hash": "0f64d725b9bedf221493f6dc077d67859645c958e44028f97246746d2bc78995"
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/anomalyco/opencode/releases/download/v2.6.5/opencode-desktop-win-arm64.exe#/dl.7z",
-            "hash": "f6c52889f7b0f35656c2a2ecbd11d3ca4070ff9ea8e1f9cdf49726f252f5f35c"
+            "url": "https://opencode.ai/files/bin/2.6.6/opencode-desktop-win-arm64.zip",
+            "hash": "396bf779a89814e81ac998c4e81b28eeebca0a217eaa1187228baaffcbdd8d14"
         }
     },
-    "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
-        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
-    ],
+    "pre_install": "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
     "shortcuts": [
         [
-            "OpenCode.exe",
+            "opencode-desktop.exe",
             "OpenCode"
         ]
     ],
     "checkver": {
-        "url": "https://registry.npmjs.org/@opencode/cli/latest",
+        "url": "https://opencode.ai/update/api/latest/desktop/opencode",
         "jsonpath": "$.version"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/anomalyco/opencode/releases/download/v$version/opencode-desktop-win-x64.exe#/dl.7z"
+                "url": "https://opencode.ai/files/bin/$version/opencode-desktop-win-x64.zip"
             },
             "arm64": {
-                "url": "https://gh-proxy.org/https://github.com/anomalyco/opencode/releases/download/v$version/opencode-desktop-win-arm64.exe#/dl.7z"
+                "url": "https://opencode.ai/files/bin/$version/opencode-desktop-win-arm64.zip"
             }
         },
         "hash": {
-            "url": "$baseurl/SHA256SUMS"
+            "url": "https://opencode.ai/update/api/latest/desktop/opencode",
+            "jsonpath": "$.metadata.files['$basename'].sha256"
         }
     }
 }
