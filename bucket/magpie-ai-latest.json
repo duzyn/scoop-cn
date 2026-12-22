@@ -1,16 +1,16 @@
 {
-    "version": "0.1.6987",
+    "version": "0.1.7042",
     "description": "Unified model, provider, and gateway manager for AI coding agents (latest version).",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.6987/magpie-windows-amd64.exe#/magpie.exe",
-            "hash": "3bd75e753537528f42289599006a6f49fcdf90e88f3bd00ffd69fec702647bb8"
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7042/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "82e0474f93d61d70f9d844f6206c37012b54788a6f2e622117460c514c9a1a0f"
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.6987/magpie-windows-arm64.exe#/magpie.exe",
-            "hash": "dadfc5edfc4369ab1c6c2e5c08f386eab9d3a15212abc8ddf7eee5339adeb45e"
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7042/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "be8a9a66dd8ecdc82a94fc86586103b0b6fd02dbbab226111cbf3b518edbd336"
         }
     },
     "pre_install": [
@@ -19,6 +19,7 @@
         "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
         "}"
     ],
+    "bin": "magpie.exe",
     "shortcuts": [
         [
             "magpie.exe",

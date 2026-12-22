@@ -1,20 +1,20 @@
 {
-    "version": "0.22.1",
+    "version": "0.22.3",
     "description": "Orchestrate multiple coding agents from desktop and mobile",
     "homepage": "https://paseo.sh",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/getpaseo/paseo/releases/download/v0.22.1/Paseo-Setup-0.22.1-x64.exe#/dl.7z",
-            "hash": "797dc5f1d09357c85f00ffe22b1aff6360fa7f3ac55fc0873f8e873045326bc2",
+            "url": "https://gh-proxy.org/https://github.com/getpaseo/paseo/releases/download/v0.22.3/Paseo-Setup-0.22.3-x64.exe#/dl.7z",
+            "hash": "d297f71967aae4f0cb86144d1768244e531ac6061bedbd0102992ff85369392f",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
             ]
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/getpaseo/paseo/releases/download/v0.22.1/Paseo-Setup-0.22.1-arm64.exe#/dl.7z",
-            "hash": "e84f196f89f480ddceeeb8df9dcb667d6e90c1bdd947d240b959b4db51f8faa5",
+            "url": "https://gh-proxy.org/https://github.com/getpaseo/paseo/releases/download/v0.22.3/Paseo-Setup-0.22.3-arm64.exe#/dl.7z",
+            "hash": "92cd6b2d1114c8929a10647e126b52d759b2a7bff7aa7b1be7394ba1db2bba3a",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
