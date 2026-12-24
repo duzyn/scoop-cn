@@ -1,0 +1,47 @@
+{
+    "version": "0.1.7255",
+    "description": "Unified model, provider, and gateway manager for AI coding agents (daily version).",
+    "homepage": "https://usemagpie.ai",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7255/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "91daa17e75446565cc40a404a87d5facee43e55ccb0c735b70cf4d8bc3649fce"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7255/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "80d2d495b3fdd3b3a74463b64e93799d30c1717d44003e66465c4769ebc3920d"
+        }
+    },
+    "pre_install": [
+        "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
+        "    ensure \"$dir\\data\" | Out-Null",
+        "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true; updateChannel = 'daily'} | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+        "}"
+    ],
+    "bin": "magpie.exe",
+    "shortcuts": [
+        [
+            "magpie.exe",
+            "Magpie (Daily)"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://usemagpie.ai/api/latest?channel=daily",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-amd64.exe#/magpie.exe"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-arm64.exe#/magpie.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}

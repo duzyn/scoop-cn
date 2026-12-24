@@ -1,0 +1,34 @@
+{
+    "version": "0.1.7255",
+    "description": "Unified model, provider, and gateway manager for AI coding agents (daily CLI version).",
+    "homepage": "https://usemagpie.ai",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7255/magpie-cli-windows-amd64.exe#/magpie-cli.exe",
+            "hash": "4a5cc46869bdbf597683c15831f5f030859d54c72375b244d65c050b36cd6c42"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7255/magpie-cli-windows-arm64.exe#/magpie-cli.exe",
+            "hash": "a9e3716c17308ca12646e5afc955b3d0f67bf748aad1de2e381a3bde612622ee"
+        }
+    },
+    "bin": "magpie-cli.exe",
+    "checkver": {
+        "url": "https://usemagpie.ai/api/latest?channel=daily",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-cli-windows-amd64.exe#/magpie-cli.exe"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-cli-windows-arm64.exe#/magpie-cli.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}

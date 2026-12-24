@@ -1,22 +1,22 @@
 {
-    "version": "0.1.7125",
+    "version": "0.1.7347",
     "description": "Unified model, provider, and gateway manager for AI coding agents (latest version).",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7125/magpie-windows-amd64.exe#/magpie.exe",
-            "hash": "e4c8b911dd90cb9aa78d66c4f0f89cfa9795ba0fdf7c4630c666ec34867d821c"
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7347/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "75bc96cbf38929acb32129355ad4806368bad38060f9c11d51d9df39c804a28f"
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7125/magpie-windows-arm64.exe#/magpie.exe",
-            "hash": "e66af99270e9f1ab2397d3c29a44038e32c1d9112b40ca8e50e1c8bc2727b31b"
+            "url": "https://gh-proxy.org/https://github.com/yetone/magpie-releases/releases/download/v0.1.7347/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "8d80f3aea4e11cac4ebc16ca0e3bec781b6686a819c924512456520f3700d3b1"
         }
     },
     "pre_install": [
         "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
         "    ensure \"$dir\\data\" | Out-Null",
-        "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+        "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
         "}"
     ],
     "bin": "magpie.exe",
@@ -28,7 +28,8 @@
     ],
     "persist": "data",
     "checkver": {
-        "github": "https://github.com/yetone/magpie-releases"
+        "url": "https://usemagpie.ai/api/latest?channel=latest",
+        "jsonpath": "$.version"
     },
     "autoupdate": {
         "architecture": {
