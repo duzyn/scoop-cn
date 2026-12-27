@@ -1,0 +1,37 @@
+{
+    "version": "20261224-151e093d",
+    "description": "Terminal multiplexer, as a native Windows program (preview builds of the main branch)",
+    "homepage": "https://github.com/tmux/tmux-windows",
+    "license": "ISC",
+    "notes": "Before updating or uninstalling, stop a running tmux server with \"tmux kill-server\".",
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/tmux/tmux-windows/releases/download/preview-20261224-151e093d/tmux-preview-20261224-151e093d-windows-x64.zip",
+            "hash": "6d947720a55d5958d79ff9fa9603fa78e05b5d19d71d478de0ef90e3d73b8c3b",
+            "extract_dir": "tmux-preview-20261224-151e093d-windows-x64"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/tmux/tmux-windows/releases/download/preview-20261224-151e093d/tmux-preview-20261224-151e093d-windows-arm64.zip",
+            "hash": "3c5a95784200df7b6007a4b0772e373b8ae34a10e9e1bfe0dd9fd384316ef3e6",
+            "extract_dir": "tmux-preview-20261224-151e093d-windows-arm64"
+        }
+    },
+    "bin": "tmux.exe",
+    "checkver": {
+        "github": "https://api.github.com/repos/tmux/tmux-windows/releases",
+        "jsonpath": "$[?(@.prerelease == true)].tag_name",
+        "regex": "preview-(\\d{8}-[0-9a-f]{8})"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/tmux/tmux-windows/releases/download/preview-$version/tmux-preview-$version-windows-x64.zip",
+                "extract_dir": "tmux-preview-$version-windows-x64"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/tmux/tmux-windows/releases/download/preview-$version/tmux-preview-$version-windows-arm64.zip",
+                "extract_dir": "tmux-preview-$version-windows-arm64"
+            }
+        }
+    }
+}

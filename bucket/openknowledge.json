@@ -1,20 +1,20 @@
 {
-    "version": "1.3.2",
+    "version": "1.3.3",
     "description": "Beautiful, AI-native markdown IDE and LLM wiki",
     "homepage": "https://openknowledge.ai",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/inkeep/openknowledge/releases/download/v1.3.2/OpenKnowledge-Setup-x64.exe#/dl.7z",
-            "hash": "sha512:09bbff421c58baa01d105654dfb5bfd265a9b199be9b417a74f81bae743d26845948acf3579e3e169cdfb14b7c1dae4bcd289bedba27753fe6239bd88c33ee67",
+            "url": "https://gh-proxy.org/https://github.com/inkeep/openknowledge/releases/download/v1.3.3/OpenKnowledge-Setup-x64.exe#/dl.7z",
+            "hash": "sha512:1cae91a52eef0de3f70532b0c8a948173ea9ed85ba2aee2f92b92c215ac5a282ac5022b276dfa798c611a79cf507a568068ce62d1f62c3daa9c148fa29995aa2",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.zip\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\", \"$dir\\Uninst*\" -Recurse"
             ]
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/inkeep/openknowledge/releases/download/v1.3.2/OpenKnowledge-Setup-arm64.exe#/dl.7z",
-            "hash": "sha512:5152e4647e7f8dca68d66404e298c4cef2cc8e038659affb2b6cc4e335c9d2adf0a906cb1c07a606375421ba0b727a5953eae19c2b3555d1c2e4f3f01dcbc498",
+            "url": "https://gh-proxy.org/https://github.com/inkeep/openknowledge/releases/download/v1.3.3/OpenKnowledge-Setup-arm64.exe#/dl.7z",
+            "hash": "sha512:41f2b3a8c3a1953bf2905fea3695b18638841c17277eb4b227537993326be954a256db1ca93fc2bff71fbc33c697e8661d30f35c281ffc3f69f10e1b493af208",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.zip\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\", \"$dir\\Uninst*\" -Recurse"
