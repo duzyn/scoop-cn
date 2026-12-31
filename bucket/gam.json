@@ -1,0 +1,36 @@
+{
+    "version": "7.58.00",
+    "description": "Command line tool for Google Workspace admins to manage domain and user settings",
+    "homepage": "https://github.com/GAM-team/GAM/wiki",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.org/https://github.com/GAM-team/GAM/releases/download/v7.58.00/gam-7.58.00-windows-x86_64.zip",
+            "hash": "ccb06cbbcfd4eab90fc792a18912ce6dc704565216871bafb3d6842cfffd09f1"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.org/https://github.com/GAM-team/GAM/releases/download/v7.58.00/gam-7.58.00-windows-arm64.zip",
+            "hash": "0095e5cad05dff452c2c698e091c2cf928c297aace14880bc7a796d6d152db95"
+        }
+    },
+    "extract_dir": "gam7",
+    "env_set": {
+        "GAMCFGDIR": "$persist_dir\\config"
+    },
+    "bin": "gam.exe",
+    "persist": "config",
+    "checkver": {
+        "github": "https://github.com/GAM-team/GAM"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://gh-proxy.org/https://github.com/GAM-team/GAM/releases/download/v$version/gam-$version-windows-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://gh-proxy.org/https://github.com/GAM-team/GAM/releases/download/v$version/gam-$version-windows-arm64.zip"
+            }
+        },
+        "extract_dir": "gam$majorVersion"
+    }
+}
